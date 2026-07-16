@@ -20,4 +20,8 @@ public class BookService {
         return repository.save(book);
     }
 
+    public List<Book> getAllBooks(){
+        return repository.findAll();
+    }
+
 }
