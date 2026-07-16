@@ -3,6 +3,7 @@ package com.nadeem.bookstore.controller;
 import com.nadeem.bookstore.entity.Book;
 import com.nadeem.bookstore.repository.BookRepository;
 import com.nadeem.bookstore.service.BookService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -44,7 +45,7 @@ public class BookController {
     }
 
     @PostMapping
-    public Book createBook(@RequestBody Book book) {
+    public Book createBook(@Valid @RequestBody Book book) {
         return bookService.createBook(book);
     }
 

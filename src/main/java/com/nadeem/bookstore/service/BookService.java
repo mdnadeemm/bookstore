@@ -1,6 +1,7 @@
 package com.nadeem.bookstore.service;
 
 import com.nadeem.bookstore.entity.Book;
+import com.nadeem.bookstore.exception.BookNotFoundException;
 import com.nadeem.bookstore.repository.BookRepository;
 import org.springframework.stereotype.Service;
 
@@ -15,9 +16,6 @@ public class BookService {
         this.repository = bookRepository;
     }
     public Book createBook(Book book){
-        if (book.getPrice() <= 0) {
-            throw new IllegalArgumentException("Price must be greater than 0");
-        }
         return repository.save(book);
     }
 
@@ -27,7 +25,7 @@ public class BookService {
     public Book getBookById(Long id){
         return repository
                 .findById(id)
-                .orElseThrow(()-> new RuntimeException("Book not found"));
+                .orElseThrow(()-> new BookNotFoundException("Book not found"));
     }
 
 }
