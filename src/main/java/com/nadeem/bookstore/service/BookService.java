@@ -5,6 +5,7 @@ import com.nadeem.bookstore.repository.BookRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class BookService {
@@ -22,6 +23,11 @@ public class BookService {
 
     public List<Book> getAllBooks(){
         return repository.findAll();
+    }
+    public Book getBookById(Long id){
+        return repository
+                .findById(id)
+                .orElseThrow(()-> new RuntimeException("Book not found"));
     }
 
 }

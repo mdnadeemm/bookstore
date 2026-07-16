@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/books")
@@ -36,11 +37,11 @@ public class BookController {
     public List<Book> books(){
         return bookService.getAllBooks();
     }
-//
-//    @GetMapping("{id}")
-//    public Book getBook(@PathVariable Long id) {
-//        return
-//    }
+
+    @GetMapping("{id}")
+    public Book getBookById(@PathVariable Long id) {
+        return bookService.getBookById(id);
+    }
 
     @PostMapping
     public Book createBook(@RequestBody Book book) {
