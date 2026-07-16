@@ -1,0 +1,16 @@
+package com.nadeem.bookstore.mapper;
+
+import com.nadeem.bookstore.dto.BookRequestDto;
+import com.nadeem.bookstore.entity.Book;
+import org.springframework.stereotype.Component;
+
+@Component
+public class BookMapper {
+
+    public Book toEntity(BookRequestDto dto){
+        Book book = new Book();
+        book.setPrice(dto.price());
+        book.setTitle(dto.title());
+        return book;
+    }
+}
