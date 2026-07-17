@@ -1,31 +1,53 @@
 package com.nadeem.bookstore.service;
 
+import com.nadeem.bookstore.dto.BookRequestDto;
+import com.nadeem.bookstore.dto.BookResponseDto;
 import com.nadeem.bookstore.entity.Book;
 import com.nadeem.bookstore.exception.BookNotFoundException;
+import com.nadeem.bookstore.mapper.BookMapper;
 import com.nadeem.bookstore.repository.BookRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 
 @Service
 public class BookService {
     private final BookRepository repository;
+    private final BookMapper mapper;
 
-    public BookService(BookRepository bookRepository){
+    public BookService(BookRepository bookRepository, BookMapper bookMapper){
         this.repository = bookRepository;
+        this.mapper = bookMapper;
     }
-    public Book createBook(Book book){
-        return repository.save(book);
+    public BookResponseDto createBook(BookRequestDto book){
+        Book entity = mapper.toEntity((book));
+        Book savedBook = repository.save(entity);
+
+        return mapper.toResponse(savedBook);
     }
 
-    public List<Book> getAllBooks(){
-        return repository.findAll();
+    public List<BookResponseDto> getAllBooks(){
+
+
+        List<Book> allBooks = repository.findAll();
+        return mapper.toResponseList(allBooks);
+
     }
-    public Book getBookById(Long id){
-        return repository
+    public BookResponseDto getBookById(Long id){
+        Book foundBook = repository
                 .findById(id)
                 .orElseThrow(()-> new BookNotFoundException("Book not found"));
+        return mapper.toResponse(foundBook);
+
+    }
+    public BookResponseDto updateBook(Long id, BookRequestDto request){
+        Book existing = repository.findById(id).orElseThrow( ()-> new BookNotFoundException("Book not found"));
+        existing.setTitle(request.title());
+        existing.setPrice(request.price());
+        return mapper.toResponse(repository.save(existing));
     }
 
 }

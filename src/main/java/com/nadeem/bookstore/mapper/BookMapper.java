@@ -5,6 +5,9 @@ import com.nadeem.bookstore.dto.BookResponseDto;
 import com.nadeem.bookstore.entity.Book;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Component
 public class BookMapper {
 
@@ -21,5 +24,8 @@ public class BookMapper {
                 book.getTitle(),
                 book.getPrice()
         );
+    }
+    public List<BookResponseDto> toResponseList(List<Book> books){
+        return books.stream().map(this::toResponse).toList();
     }
 }

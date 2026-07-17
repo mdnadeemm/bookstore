@@ -1,5 +1,7 @@
 package com.nadeem.bookstore.controller;
 
+import com.nadeem.bookstore.dto.BookRequestDto;
+import com.nadeem.bookstore.dto.BookResponseDto;
 import com.nadeem.bookstore.entity.Book;
 import com.nadeem.bookstore.repository.BookRepository;
 import com.nadeem.bookstore.service.BookService;
@@ -35,18 +37,22 @@ public class BookController {
 //    }
 //
     @GetMapping
-    public List<Book> books(){
+    public List<BookResponseDto> books(){
         return bookService.getAllBooks();
     }
 
     @GetMapping("{id}")
-    public Book getBookById(@PathVariable Long id) {
+    public BookResponseDto getBookById(@PathVariable Long id) {
         return bookService.getBookById(id);
     }
 
     @PostMapping
-    public Book createBook(@Valid @RequestBody Book book) {
-        return bookService.createBook(book);
+    public BookResponseDto createBook(@Valid @RequestBody BookRequestDto request) {
+        return bookService.createBook(request);
+    }
+    @PutMapping("{id}")
+    public BookResponseDto updateBook(@PathVariable Long id, @Valid @RequestBody BookRequestDto request){
+        return bookService.updateBook(id, request);
     }
 
 }
