@@ -6,6 +6,7 @@ import com.nadeem.bookstore.entity.Book;
 import com.nadeem.bookstore.repository.BookRepository;
 import com.nadeem.bookstore.service.BookService;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -53,6 +54,15 @@ public class BookController {
     @PutMapping("{id}")
     public BookResponseDto updateBook(@PathVariable Long id, @Valid @RequestBody BookRequestDto request){
         return bookService.updateBook(id, request);
+    }
+    @DeleteMapping("{id}")
+    public ResponseEntity<Void> deleteBook(@PathVariable Long id){
+         bookService.deleteBook(id);
+         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/search")
+    public List<BookResponseDto> searchBooks(@RequestParam String title){
+        return bookService.searchBooks(title);
     }
 
 }

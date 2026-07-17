@@ -49,5 +49,14 @@ public class BookService {
         existing.setPrice(request.price());
         return mapper.toResponse(repository.save(existing));
     }
+    public void deleteBook(Long id){
+        Book exiting = repository.findById(id).orElseThrow(()-> new BookNotFoundException("Book not found"));
+        repository.delete(exiting);
+
+    }
+    public List<BookResponseDto> searchBooks(String title){
+        List<Book> foundBooks = repository.findByTitleContainingIgnoreCase(title);
+        return mapper.toResponseList(foundBooks);
+    }
 
 }
