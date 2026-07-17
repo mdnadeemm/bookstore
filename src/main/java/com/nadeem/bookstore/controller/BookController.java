@@ -2,16 +2,13 @@ package com.nadeem.bookstore.controller;
 
 import com.nadeem.bookstore.dto.BookRequestDto;
 import com.nadeem.bookstore.dto.BookResponseDto;
-import com.nadeem.bookstore.entity.Book;
-import com.nadeem.bookstore.repository.BookRepository;
 import com.nadeem.bookstore.service.BookService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
+
 
 @RestController
 @RequestMapping("/books")
@@ -20,23 +17,10 @@ public class BookController {
     private final BookService bookService;
 
 
-    public BookController(BookService service, BookRepository bookRepository){
+    public BookController(BookService service){
         this.bookService = service;
     }
 
-//    @PutMapping("/{id}")
-//    public Book updateBook(
-//            @PathVariable Long id,
-//            @RequestBody Book book) {
-//
-//    }
-//
-//    @DeleteMapping("/{id}")
-//    public void deleteBook(
-//            @PathVariable Long id) {
-//
-//    }
-//
     @GetMapping
     public List<BookResponseDto> books(){
         return bookService.getAllBooks();
