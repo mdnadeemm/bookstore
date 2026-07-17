@@ -4,6 +4,7 @@ import com.nadeem.bookstore.dto.AuthorRequestDto;
 import com.nadeem.bookstore.dto.AuthorResponseDto;
 
 import com.nadeem.bookstore.service.AuthorService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class AuthorController {
     }
 
     @PostMapping
-    public AuthorResponseDto createAuthor(@RequestBody AuthorRequestDto request){
+    public AuthorResponseDto createAuthor(@Valid @RequestBody AuthorRequestDto request){
         return authorService.createAuthor(request);
     }
 
@@ -36,7 +37,7 @@ public class AuthorController {
 
 
     @PutMapping("{id}")
-    public AuthorResponseDto updateAuthor(@PathVariable Long id, @RequestBody AuthorRequestDto request){
+    public AuthorResponseDto updateAuthor(@PathVariable Long id, @Valid @RequestBody AuthorRequestDto request){
         return authorService.updateAuthor(id, request);
     }
     @DeleteMapping("{id}")

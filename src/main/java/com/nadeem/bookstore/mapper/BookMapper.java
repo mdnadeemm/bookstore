@@ -22,7 +22,8 @@ public class BookMapper {
         return new BookResponseDto(
                 book.getId(),
                 book.getTitle(),
-                book.getPrice()
+                book.getPrice(),
+                book.getAuthor().getId()
         );
     }
     public List<BookResponseDto> toResponseList(List<Book> books){

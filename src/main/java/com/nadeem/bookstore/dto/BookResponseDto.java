@@ -1,9 +1,12 @@
 package com.nadeem.bookstore.dto;
 
+import com.nadeem.bookstore.entity.Author;
+
 public record BookResponseDto(
         Long id,
         String title,
-        Integer price
+        Integer price,
+        Long authorId
 
 
 ) {
