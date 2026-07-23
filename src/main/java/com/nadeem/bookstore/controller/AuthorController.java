@@ -3,6 +3,9 @@ package com.nadeem.bookstore.controller;
 import com.nadeem.bookstore.dto.AuthorRequestDto;
 import com.nadeem.bookstore.dto.AuthorResponseDto;
 
+import com.nadeem.bookstore.entity.Author;
+import com.nadeem.bookstore.exception.AuthorNotFoundException;
+import com.nadeem.bookstore.repository.AuthorRepository;
 import com.nadeem.bookstore.service.AuthorService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -15,10 +18,14 @@ import java.util.List;
 public class AuthorController {
 
     private final AuthorService authorService;
+    private  final AuthorRepository authorRepository;
 
-    public AuthorController(AuthorService authorService){
+    public AuthorController(AuthorService authorService, AuthorRepository authorRepository){
         this.authorService = authorService;
+        this.authorRepository = authorRepository;
+
     }
+
 
     @PostMapping
     public AuthorResponseDto createAuthor(@Valid @RequestBody AuthorRequestDto request){
@@ -31,8 +38,8 @@ public class AuthorController {
     }
 
     @GetMapping("{id}")
-    public AuthorResponseDto getAuthorById(@PathVariable Long id){
-        return authorService.getAuthorById(id);
+    public Author getAuthorById(@PathVariable Long id){
+        return authorRepository.findById(id).orElseThrow(() -> new AuthorNotFoundException("Author NOt found"));
     }
 
 

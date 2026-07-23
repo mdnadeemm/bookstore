@@ -1,11 +1,11 @@
 package com.nadeem.bookstore.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
 
 @Entity
 public class Author {
@@ -14,6 +14,17 @@ public class Author {
     private Long id;
     @NotBlank
     private String name;
+    @OneToMany(mappedBy = "author")
+    @JsonIgnore
+    private List<Book>  books;
+
+    public List<Book> getBooks(){
+        return this.books;
+    }
+
+    public void setBooks(List<Book> books){
+        this.books = books;
+    }
 
     public void setId(Long id){
         this.id = id;
