@@ -15,10 +15,12 @@ public class AuthService {
 
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
     private final UserRepository userRepository;
+    private final JwtService jwtService;
 
-    public AuthService(BCryptPasswordEncoder bCryptPasswordEncoder, UserRepository userRepository){
+    public AuthService(BCryptPasswordEncoder bCryptPasswordEncoder, UserRepository userRepository, JwtService jwtService){
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
         this.userRepository = userRepository;
+        this.jwtService = jwtService;
     }
 
     public void register(RegisterRequestDto request){
@@ -34,11 +36,12 @@ public class AuthService {
 
         userRepository.save(user);
     }
-    public  void login(LoginRequestDto request){
+    public String login(LoginRequestDto request){
         User user = userRepository.findByUsername(request.username()).orElseThrow(()-> new InvalidCredentialsException("Invalid username or password"));
         if(!bCryptPasswordEncoder.matches(request.password(), user.getPassword())){
             throw new InvalidCredentialsException("Invalid username or password");
         }
+        return jwtService.generateToken(user);
 
     }
 

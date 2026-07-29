@@ -1,6 +1,7 @@
 package com.nadeem.bookstore.controller;
 
 import com.nadeem.bookstore.dto.LoginRequestDto;
+import com.nadeem.bookstore.dto.LoginResponseDto;
 import com.nadeem.bookstore.dto.RegisterRequestDto;
 import com.nadeem.bookstore.service.AuthService;
 import jakarta.validation.Valid;
@@ -22,7 +23,7 @@ public class AuthController {
         authService.register(request);
     }
     @PostMapping("/login")
-    public void login(@Valid @RequestBody LoginRequestDto request){
-        authService.login(request);
+    public LoginResponseDto login(@Valid @RequestBody LoginRequestDto request){
+        return new LoginResponseDto(authService.login(request));
     }
 }

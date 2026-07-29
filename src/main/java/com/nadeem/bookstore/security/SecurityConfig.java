@@ -1,4 +1,4 @@
-package com.nadeem.bookstore.configuration;
+package com.nadeem.bookstore.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
