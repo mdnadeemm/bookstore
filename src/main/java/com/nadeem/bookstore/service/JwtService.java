@@ -44,4 +44,16 @@ public class JwtService {
     public String extractUsername(String token){
         return extractClaims(token).getSubject();
     }
+
+    public boolean isTokenExpired(String token){
+        return extractClaims(token)
+                .getExpiration()
+                .before(new Date());
+    }
+
+    public boolean isTokenValid(String token, User user){
+        String username = extractUsername(token);
+
+        return username.equals(user.getUsername()) && !isTokenExpired(token);
+    }
 }
